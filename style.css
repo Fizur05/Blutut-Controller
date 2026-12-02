@@ -682,74 +682,6 @@
   border-radius:1rem
 }
 
- .ctrl .robot {
-  position:absolute;
-  left:7rem;
-  top:29.5rem;
-  width:26rem;
-  height:16.6rem;
-  overflow:visible;
-  pointer-events:none
-}
-
- .ctrl #rb {
-  transform-origin:305px 905px;
-  transition:transform .3s ease
-}
-
- .ctrl .wh {
-  transform-box:fill-box;
-  transform-origin:center
-}
-
- .ctrl .moving .wh {
-  animation:spin .6s linear infinite
-}
-
- .ctrl .rev.moving .wh {
-  animation-direction:reverse
-}
-
- .ctrl .moving .ground {
-  animation:slide .45s linear infinite
-}
-
- .ctrl .rev.moving .ground {
-  animation-direction:reverse
-}
-
- .ctrl #cfore {
-  transform-origin:0 0
-}
-
- .ctrl .fu {
-  transform-origin:6px -7.5px;
-  transform:rotate(-9deg);
-  transition:transform .35s cubic-bezier(.4,1.5,.5,1)
-}
-
- .ctrl .fl {
-  transform-origin:6px 7.5px;
-  transform:rotate(9deg);
-  transition:transform .35s cubic-bezier(.4,1.5,.5,1)
-}
-
- .ctrl .g .fu {
-  transform:rotate(3deg)
-}
-
- .ctrl .g .fl {
-  transform:rotate(-3deg)
-}
-
- .ctrl .o .fu {
-  transform:rotate(-30deg)
-}
-
- .ctrl .o .fl {
-  transform:rotate(30deg)
-}
-
  .ctrl #creyes {
   transition:transform .35s ease
 }
@@ -969,13 +901,6 @@
     width:1.1rem;
     height:1.1rem
   }
-   .ctrl .robot {
-    position:relative;
-    left:auto;
-    top:auto;
-    width:min(66%,280px);
-    height:auto
-  }
    .ctrl .dpad {
     position:relative;
     left:auto;
@@ -1055,6 +980,72 @@
   }
 }
 
+ .ctrl .arena {
+  position:absolute;
+  left:5rem;
+  top:27rem;
+  width:33rem;
+  height:22.8rem;
+  overflow:visible;
+  pointer-events:none
+}
+
+ .ctrl .fa {
+  transform-origin:-16px -84px;
+  transform:rotate(-10deg);
+  transition:transform .35s cubic-bezier(.4,1.5,.5,1)
+}
+
+ .ctrl .fb {
+  transform-origin:16px -84px;
+  transform:rotate(10deg);
+  transition:transform .35s cubic-bezier(.4,1.5,.5,1)
+}
+
+ .ctrl .g .fa {
+  transform:rotate(0deg)
+}
+
+.ctrl .g .fb {
+  transform:rotate(0deg)
+}
+
+ .ctrl .o .fa {
+  transform:rotate(-38deg)
+}
+
+.ctrl .o .fb {
+  transform:rotate(38deg)
+}
+
+ .ctrl .tread {
+  stroke-dasharray:4 5
+}
+
+ .ctrl .tread[data-d="1"] {
+  animation:tread .3s linear infinite
+}
+
+ .ctrl .tread[data-d="-1"] {
+  animation:tread .3s linear infinite reverse
+}
+
+ @keyframes tread {
+  to {
+    stroke-dashoffset:-9
+  }
+}
+
+ @media (max-width:900px) {
+  .ctrl .arena {
+    position:relative;
+    left:auto;
+    top:auto;
+    width:min(94%,440px);
+    height:auto
+  }
+}
+
  @keyframes blink {
   50% {
     transform:scaleY(.1)
@@ -1103,18 +1094,6 @@
  @keyframes pulse {
   to {
     opacity:.35
-  }
-}
-
- @keyframes spin {
-  to {
-    transform:rotate(360deg)
-  }
-}
-
- @keyframes slide {
-  to {
-    transform:translateX(-88px)
   }
 }
 
