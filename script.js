@@ -64,7 +64,7 @@ $("forgot").addEventListener("click",e=>{e.preventDefault();bad(pw,"ep","Ask the
 const UART="6e400001-b5a3-f393-e0a9-e50e24dcca9e", RX="6e400002-b5a3-f393-e0a9-e50e24dcca9e";
 let device=null, rx=null, queue=Promise.resolve();
 const $=id=>document.getElementById(id);
-const st=$("status"), stTxt=$("stTxt"), logEl=$("log"), robot=$("robot"), rb=$("rb"), reyes=$("creyes");
+const st=$("status"), stTxt=$("stTxt"), logEl=$("log"), reyes=$("creyes");
 const names={F:"Forward",B:"Back",L:"Left",R:"Right",S:"Stop",G:"Grip",O:"Release"};
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -95,11 +95,23 @@ function send(c){
   if(linked){queue=queue.then(()=>rx.writeValueWithoutResponse(new TextEncoder().encode(c+"\n"))).catch(()=>{})}
   animate(c);
 }
+/* Top-down robot stays in one place: treads roll, and Left/Right turn it on the spot */
+const arena=$("arena"), botEl=$("cbot"), treadL=[...arena.querySelectorAll(".tl")], treadR=[...arena.querySelectorAll(".tr")];
+const dirs={F:[1,1],B:[-1,-1],L:[-1,1],R:[1,-1],S:[0,0]};
+let heading=0, turn=0, lastT=0;
+function spin(t){
+  const dt=Math.min(((t-lastT)/1000)||0,.05);lastT=t;
+  if(turn){heading+=turn*110*dt;botEl.setAttribute("transform","translate(290 200) rotate("+heading.toFixed(1)+")")}
+  requestAnimationFrame(spin);
+}
+requestAnimationFrame(spin);
 function animate(c){
-  const t={F:"translateX(18px)",B:"translateX(-18px)",L:"translateX(-10px) rotate(-4deg)",R:"translateX(10px) rotate(4deg)",S:"none"};
-  if(c in t){rb.style.transform=t[c];robot.classList.toggle("moving","FBLR".includes(c));robot.classList.toggle("rev",c==="B"||c==="L")}
-  if(c==="G"){robot.classList.add("g");robot.classList.remove("o")}
-  if(c==="O"){robot.classList.add("o");robot.classList.remove("g")}
+  if(c in dirs){
+    treadL.forEach(t=>t.dataset.d=dirs[c][0]);treadR.forEach(t=>t.dataset.d=dirs[c][1]);
+    turn=c==="L"?-1:c==="R"?1:0;
+  }
+  if(c==="G"){arena.classList.add("g");arena.classList.remove("o")}
+  if(c==="O"){arena.classList.add("o");arena.classList.remove("g")}
 }
 document.querySelectorAll("[data-cmd]").forEach(b=>{
   const c=b.dataset.cmd, tap=b.dataset.tap;
@@ -115,7 +127,7 @@ st.addEventListener("click",connect);
 /* Robot eyes glance around and blink */
 function glance(){
   const still=Math.random()<.25;
-  reyes.style.transform="translate("+(still?0:(Math.random()*14-7)).toFixed(1)+"px,"+(still?0:(Math.random()*6-3)).toFixed(1)+"px)";
+  reyes.style.transform="translate("+(still?0:(Math.random()*6-3)).toFixed(1)+"px,"+(still?0:(Math.random()*3-1.5)).toFixed(1)+"px)";
   if(Math.random()<.22){reyes.classList.add("blink");setTimeout(()=>reyes.classList.remove("blink"),240)}
   setTimeout(glance,1100+Math.random()*2200);
 }
