@@ -78,30 +78,23 @@
     <span class="body"><span class="dot"></span><span id="stTxt">Tap to connect</span></span>
   </button>
 
-  <svg class="robot" id="robot" viewBox="60 580 580 370" aria-hidden="true">
-    <g class="ground" fill="var(--ground)"><rect x="-6" y="913" width="59" height="17"/><rect x="82" y="913" width="59" height="17"/><rect x="170" y="913" width="59" height="17"/><rect x="258" y="913" width="59" height="17"/><rect x="346" y="913" width="59" height="17"/><rect x="434" y="913" width="59" height="17"/><rect x="522" y="913" width="59" height="17"/><rect x="610" y="913" width="59" height="17"/></g>
-    <g id="rb">
-      <circle cx="234" cy="870" r="34" fill="var(--wheel)"/><circle class="wh" cx="234" cy="870" r="20" fill="none" stroke="var(--chest)" stroke-width="6" stroke-dasharray="16 10"/>
-      <circle cx="374" cy="870" r="34" fill="var(--wheel)"/><circle class="wh" cx="374" cy="870" r="20" fill="none" stroke="var(--chest)" stroke-width="6" stroke-dasharray="16 10"/>
-      <rect x="165" y="727" width="272" height="133" rx="22" fill="var(--robot)"/>
-      <rect x="187" y="768" width="121" height="22" rx="11" fill="var(--chest)" transform="rotate(-2 247 779)"/>
-      <line x1="400" y1="729" x2="485" y2="735" stroke="var(--robot)" stroke-width="15" stroke-linecap="round"/>
-      <rect x="272" y="628" width="18" height="40" fill="var(--head)"/><circle cx="281" cy="614" r="19" fill="var(--robot)"/>
-      <g transform="rotate(-2 284 698)">
-        <rect x="197" y="661" width="174" height="74" rx="24" fill="var(--head)"/>
-        <rect x="207" y="672" width="154" height="50" rx="25" fill="var(--robot)"/>
-        <g id="creyes" fill="var(--head)"><circle cx="256" cy="697" r="11"/><circle cx="312" cy="697" r="11"/></g>
-      </g>
-      <g transform="translate(485 735)"><g id="cfore"><g transform="rotate(-22)">
-        <line x1="0" y1="0" x2="64" y2="0" stroke="var(--robot)" stroke-width="14" stroke-linecap="round"/>
-        <g transform="translate(64 0) rotate(-24)">
-          <rect x="-4" y="-13" width="14" height="26" rx="4" fill="var(--robot)"/>
-          <rect class="fu" x="4" y="-12" width="34" height="9" rx="4.5" fill="var(--robot)"/>
-          <rect class="fl" x="4" y="3" width="34" height="9" rx="4.5" fill="var(--robot)"/>
-        </g>
-      </g></g></g>
-      <circle cx="485" cy="735" r="13" fill="none" stroke="var(--wheel)" stroke-width="6"/>
-    </g>
+  <svg class="arena" id="arena" viewBox="0 0 580 400" aria-hidden="true">
+    <rect x="2" y="2" width="576" height="396" rx="26" fill="var(--btn)" opacity=".45"/>
+    <rect x="2" y="2" width="576" height="396" rx="26" fill="none" stroke="var(--ground)" stroke-width="3" stroke-dasharray="12 9" opacity=".55"/>
+    <g id="cbot" transform="translate(290 200)"><g transform="scale(1.6)">
+      <g fill="var(--wheel)"><rect x="-43" y="-32" width="12" height="26" rx="5"/><rect x="-43" y="8" width="12" height="26" rx="5"/><rect x="31" y="-32" width="12" height="26" rx="5"/><rect x="31" y="8" width="12" height="26" rx="5"/></g>
+      <g stroke="var(--chest)" stroke-width="4"><line class="tread tl" x1="-37" y1="-30" x2="-37" y2="-8"/><line class="tread tl" x1="-37" y1="10" x2="-37" y2="32"/><line class="tread tr" x1="37" y1="-30" x2="37" y2="-8"/><line class="tread tr" x1="37" y1="10" x2="37" y2="32"/></g>
+      <rect x="-32" y="-40" width="64" height="80" rx="14" fill="var(--robot)"/>
+      <rect x="-18" y="14" width="36" height="10" rx="5" fill="var(--chest)"/>
+      <line x1="0" y1="-30" x2="0" y2="-82" stroke="var(--robot)" stroke-width="10" stroke-linecap="round"/>
+      <rect x="-21" y="-88" width="42" height="9" rx="4" fill="var(--robot)"/>
+      <rect class="fa" x="-19" y="-112" width="6" height="28" rx="3" fill="var(--robot)"/>
+      <rect class="fb" x="13" y="-112" width="6" height="28" rx="3" fill="var(--robot)"/>
+      <rect x="-24" y="-37" width="48" height="28" rx="11" fill="var(--head)"/>
+      <rect x="-19" y="-33" width="38" height="18" rx="8" fill="var(--robot)"/>
+      <g id="creyes" fill="var(--head)"><circle cx="-8" cy="-24" r="4"/><circle cx="8" cy="-24" r="4"/></g>
+      <circle cx="0" cy="6" r="7" fill="var(--robot)" stroke="var(--head)" stroke-width="2"/>
+    </g></g>
   </svg>
 
   <section class="dpad" aria-label="Drive controls">
